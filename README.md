@@ -8,7 +8,8 @@ Public site of Latxi for Android, at https://zstars.github.io/latxi-site/ (GitHu
 | `privacy/` | Privacy policy (copy of `play/privacy-policy.html` in the app repository) |
 | `borrar-cuenta/` | Account deletion page (Play's account deletion URL) |
 | `euskera/` | Basque grammar guides for Spanish speakers, generated (see below) |
-| `sitemap.xml` | Generated with the guides; submit it in Search Console |
+| `sitemap.xml` | Generated with the guides; submitted in Search Console on 29-11-2026 |
+| `google03d971c0141f7b35.html` | Search Console ownership file (URL-prefix property, personal Google account): do not remove |
 
 ## Guides
 
