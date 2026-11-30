@@ -90,7 +90,7 @@ def page(title, description, canonical, h1, lead, content, depth):
 {content}
 </main>
 <footer>
-<p>Las voces son Maider y Antton, de <a href="https://huggingface.co/HiTZ">HiTZ (UPV/EHU)</a>, licencia Apache-2.0. Las mismas que se oyen en la app.</p>
+<p>El audio usa las voces de Maider y Antton, creadas con la tecnología de síntesis de voz de <a href="https://huggingface.co/HiTZ">HiTZ (EHU)</a>, licencia Apache-2.0. Las mismas que se oyen en la app.</p>
 <p>Latxi es un proyecto personal de LR · <a href="{up}privacy/">Privacidad</a></p>
 </footer>
 <script>
