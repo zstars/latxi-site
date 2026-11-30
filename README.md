@@ -25,5 +25,5 @@ page uses into `euskera/audio/` (Maider and Antton, HiTZ, Apache-2.0, the same f
 gets a play button only if the course has a clip for it, so every line with a button is a course sentence. If a
 line has no clip the build fails and lists it; remove its `{{…}}` or use a course sentence instead.
 
-The guides are based on the app's grammar cards. Basque written only in the guides' prose (not course sentences) is
-listed in the app repository's `play/README.md` for the Basque teacher's review.
+The guides are based on the app's grammar cards (A1: order 0-5; A2: order 6-11). Grammar-table buttons use the app's row clips, which read the first column too («ni joan nintzen», «joan, joango naiz»). Basque written only in the guides' prose (not course sentences) is
+listed in the app repository's `play/README.md`; Codex reviews all of it (no teacher for now).

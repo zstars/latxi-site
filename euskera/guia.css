@@ -28,6 +28,7 @@ small{color:var(--ink2);font-size:14px}
 .say:hover{border-color:var(--red)}.say.on{background:var(--red);border-color:var(--red);color:#fff}
 .say svg{width:16px;height:16px}
 td .say{width:30px;height:30px;margin-right:8px}td .say svg{width:13px;height:13px}
+td:has(> .say){white-space:nowrap}
 .box{border-left:4px solid var(--red);background:var(--wool);border-radius:0 14px 14px 0;padding:14px 16px;margin:18px 0}
 .box p:last-child{margin:0}
 .bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}

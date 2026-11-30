@@ -86,7 +86,7 @@ def page(title, description, canonical, h1, lead, content, depth):
 <header><a class="logo" href="{up}">Latxi<span>.</span></a><nav><a href="{up}euskera/">Guías de euskera</a></nav></header>
 <main>
 <h1>{re.sub(r"(?<=\s)-(?=\w)", "\u2011", html.escape(h1))}</h1>
-<p class="lead">{html.escape(lead)}</p>
+<p class="lead">{re.sub(r"(?<=[\s«])-(?=\w)", "\u2011", html.escape(lead))}</p>
 {content}
 </main>
 <footer>
@@ -136,8 +136,8 @@ def main():
     items = "".join(f'<li><a href="{m["slug"]}/">{html.escape(m["h1"])}<span>{html.escape(m["description"].split(". ")[0].rstrip("."))}.</span></a></li>' for m in metas)
     (out / "index.html").write_text(page(
         "Guías de euskera para hispanohablantes, con audio · Latxi",
-        "Gramática básica del euskera explicada en castellano: izan y egon, NOR-NORK, el ergativo, en/a/de y cómo presentarse. Con tablas y ejemplos con audio.",
-        f"{BASE}euskera/", "Guías de euskera", "La gramática del nivel A1 explicada en castellano, con tablas y ejemplos que puedes escuchar.",
+        "Gramática del euskera de A1 y A2 explicada en castellano: izan y egon, NOR-NORK, el ergativo, gustatu, el futuro, el pasado, tener que y poder, comparar y NOR-NORI-NORK. Con tablas y ejemplos con audio.",
+        f"{BASE}euskera/", "Guías de euskera", "La gramática de los niveles A1 y A2 explicada en castellano, con tablas y ejemplos que puedes escuchar.",
         f'<ul class="more">{items}</ul>\n' + CTA, 1))
 
     audio = out / "audio"
