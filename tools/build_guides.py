@@ -148,7 +148,9 @@ def main():
         (audio / voice).mkdir(parents=True, exist_ok=True)
         shutil.copy2(args.assets / "audio" / voice / f"{c}.m4a", audio / voice / f"{c}.m4a")
 
-    urls = [BASE, f"{BASE}euskera/"] + [f'{BASE}euskera/{m["slug"]}/' for m in metas] + [f"{BASE}privacy/"]
+    # The English pages are written by hand under en/.
+    english = [f"{BASE}{p.parent.relative_to(SITE).as_posix()}/" for p in sorted((SITE / "en").rglob("index.html"))]
+    urls = [BASE, f"{BASE}euskera/"] + [f'{BASE}euskera/{m["slug"]}/' for m in metas] + english + [f"{BASE}privacy/"]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 
