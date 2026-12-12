@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the Basque grammar guides under euskera/ from _src/euskera/*.html.
 
-Each source starts with `key: value` lines (title, description, h1, lead, order), then `---`, then the body.
+Each source starts with `key: value` lines (title, description, h1, lead, order; optional cta: no
+leaves out the closing «Practícalo en Latxi» box), then `---`, then the body.
 In the body:
   {{text}}                 a play button for the app's recorded clip of `text` (Maider's voice)
   <ex> v | eu | es </ex>   a list of examples, one per line; v is f (Maider) or m (Antton)
@@ -127,7 +128,7 @@ def main():
     metas = [m for m, _ in guides]
     out = SITE / "euskera"
     for meta, body in guides:
-        content = b.body(body) + "\n" + CTA + "\n" + related(metas, meta["slug"])
+        content = b.body(body) + "\n" + ("" if meta.get("cta") == "no" else CTA + "\n") + related(metas, meta["slug"])
         d = out / meta["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(meta["title"], meta["description"], f'{BASE}euskera/{meta["slug"]}/',
