@@ -18,7 +18,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 BASE = "https://zstars.github.io/latxi-site/"
-PLAY = "https://play.google.com/store/apps/details?id=com.lr.latxi"
+# Play links say where the visit came from (Play Console > acquisition > tracked channels, UTM): campaign "guide".
+PLAY = "https://play.google.com/store/apps/details?id=com.lr.latxi&amp;referrer=utm_source%3Dlatxi-site%26utm_campaign%3Dguide"
 PUNCT = re.compile(r'[.,!?¡¿;:«»"“”…()]')
 
 
