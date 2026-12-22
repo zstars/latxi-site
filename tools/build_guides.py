@@ -38,7 +38,7 @@ LANGS = {
                play=PLAY.replace("&amp;referrer", "&amp;hl=fr&amp;referrer") + "-fr",
                voices='Les voix de Maider et d’Antton ont été créées avec la technologie de synthèse vocale de <a href="https://huggingface.co/HiTZ">HiTZ (EHU)</a>, licence Apache-2.0. Ce sont les mêmes que dans l’application.</p>',
                foot=("Latxi est un projet personnel de LR", "Confidentialité"),
-               cta=("Entraîne-toi avec Latxi", "Latxi est une application Android gratuite et sans publicité pour apprendre le basque en leçons de cinq minutes, avec la grammaire expliquée en français.", "Télécharger sur Google Play")),
+               cta=("Entraîne-toi avec Latxi", "Latxi est une application Android gratuite et sans publicité pour apprendre le basque avec des leçons de cinq minutes, avec la grammaire expliquée en français.", "Télécharger sur Google Play")),
 }
 # Hand-written pages that have a counterpart among the guides.
 PAIRS = {"app": {"en": "en/duolingo-basque/"}}
