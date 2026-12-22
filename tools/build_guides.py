@@ -6,6 +6,7 @@ leaves out the closing «Practícalo en Latxi» box; optional pair: a name share
 languages, for the hreflang links), then `---`, then the body.
 In the body:
   {{text}}                 a play button for the app's recorded clip of `text` (Maider's voice)
+  {{?text}}                the same, but without a button (and without failing) if there is no clip
   <ex> v | eu | es </ex>   a list of examples, one per line; v is f (Maider) or m (Antton)
   <numbers 21 100>         a grid with those numbers in Basque; <numbers 1 20 audio> adds the play buttons
 The home pages en/index.html and fr/index.html are written by hand; the list between their guides marks is filled in here.
@@ -104,6 +105,7 @@ class Build:
     def body(self, src):
         src = re.sub(r"<ex>(.*?)</ex>", lambda m: self.examples(m.group(1)), src, flags=re.S)
         src = re.sub(r"<numbers (\d+) (\d+)( audio)?>", lambda m: self.numbers(int(m.group(1)), int(m.group(2)), bool(m.group(3))), src)
+        src = re.sub(r"\{\{\?(.+?)\}\}", lambda m: self.button(m.group(1)) if (self.assets / "audio/f" / f"{clip(m.group(1))}.m4a").exists() else "", src)
         return re.sub(r"\{\{(.+?)\}\}", lambda m: self.button(m.group(1)), src)
 
 
